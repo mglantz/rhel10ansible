@@ -1,0 +1,17 @@
+#SPDX-License-Identifier: Apache-2.0
+---
+# tasks file for deadline-server
+
+- name: Install tuned and system-roles
+  ansible.builtin.package:
+    name:
+      - tuned
+      - tuned-utils
+      - rhel-system-roles
+    state: present
+
+- name: Set tuning profile to throughput-performance
+  ansible.builtin.include-role:
+    name: rhel-system-roles.tuned
+  vars:
+    profile: "{{ tuned_profile_name }}"

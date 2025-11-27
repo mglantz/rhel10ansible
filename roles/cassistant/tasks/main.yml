@@ -1,0 +1,8 @@
+#SPDX-License-Identifier: Apache-2.0
+---
+# tasks file for cassistant
+
+- name: Install command line assistant
+  ansible.builtin.package:
+    name: command-line-assistant
+    state: present
